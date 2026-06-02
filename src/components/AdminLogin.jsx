@@ -46,7 +46,7 @@ const page = {
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
-  background: "#111",
+  background: "url('/pp.png') center/cover",
   color: "white",
 };
 

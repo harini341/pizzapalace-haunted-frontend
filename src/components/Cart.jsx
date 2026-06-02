@@ -51,7 +51,7 @@ export default function Cart() {
 
 /* styles */
 const page = {
-  background: "#111",
+  background: "#3e0d0d",
   color: "white",
   minHeight: "100vh",
   padding: "20px",

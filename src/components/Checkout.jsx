@@ -2,19 +2,94 @@ import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 
 export default function Checkout() {
-  const { cart, placeOrder } = useCart(); // ✅ IMPORTANT CHANGE
+  const { cart, placeOrder } = useCart();
   const navigate = useNavigate();
 
   const total = cart.reduce((sum, item) => {
     return sum + (item.price || 0);
   }, 0);
 
-  const handleOrder = () => {
-    placeOrder(); // 📦 send to admin orders
+  const handleOrder = async () => {
+    try {
+      // Create Razorpay Order
+      const response = await fetch(
+        " https://pp-backend-y1u7.onrender.com/api/payment/create-order",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            amount: total,
+          }),
+        }
+      );
 
-    alert("🎉 Order Placed Successfully!");
+      const data = await response.json();
 
-    navigate("/menu"); // back to menu
+      const options = {
+        key: "rzp_test_SwY4dCktzc8eur",
+        amount: data.amount,
+        currency: data.currency,
+        order_id: data.id,
+        name: "Pizza Palace",
+        description: "Pizza Order Payment",
+
+        handler: async function (paymentResponse) {
+          try {
+            const orderData = {
+              items: cart,
+              totalAmount: total,
+              status: "Pending",
+              paymentId:
+                paymentResponse.razorpay_payment_id,
+            };
+
+            const saveOrder = await fetch(
+              " https://pp-backend-y1u7.onrender.com/api/orders",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(orderData),
+              }
+            );
+
+            if (saveOrder.ok) {
+              placeOrder();
+
+              alert(
+                "🎉 Payment Successful & Order Placed!"
+              );
+
+              navigate("/myorders");
+            }
+          } catch (error) {
+            console.error(error);
+          }
+        },
+
+        prefill: {
+          name: "Customer",
+          email: "customer@example.com",
+          contact: "9999999999",
+        },
+
+        theme: {
+          color: "#e63946",
+        },
+      };
+
+      const razorpay = new window.Razorpay(
+        options
+      );
+
+      razorpay.open();
+    } catch (error) {
+      console.error(error);
+      alert("Payment Failed");
+    }
   };
 
   return (
@@ -25,10 +100,13 @@ export default function Checkout() {
         <p>Your cart is empty 🍕</p>
       ) : (
         <>
-          {/* ITEMS */}
           {cart.map((item, index) => (
             <div key={index} style={card}>
-              <img src={item.img} style={img} />
+              <img
+                src={item.img}
+                alt={item.name}
+                style={img}
+              />
 
               <div>
                 <h3>{item.name}</h3>
@@ -38,14 +116,15 @@ export default function Checkout() {
             </div>
           ))}
 
-          {/* TOTAL */}
           <h2 style={{ marginTop: "20px" }}>
             Total: ₹{total}
           </h2>
 
-          {/* PLACE ORDER */}
-          <button onClick={handleOrder} style={btn}>
-            Place Order 🍕
+          <button
+            onClick={handleOrder}
+            style={btn}
+          >
+            Pay & Place Order 💳
           </button>
         </>
       )}
@@ -53,10 +132,10 @@ export default function Checkout() {
   );
 }
 
-/* 🎨 STYLES */
+/* STYLES */
 
 const page = {
-  background: "#111",
+  background: "#3e0d0d",
   color: "white",
   minHeight: "100vh",
   padding: "20px",

@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <div
       style={{
-        height: "100vh",
+        height: "180vh",
         width: "100%",
         backgroundImage: "url('/pp.png')", // ✅ FIXED PATH
         backgroundSize: "cover",
@@ -58,32 +58,10 @@ export default function Home() {
           </button>
         </Link>
 
-        {/* SIGNUP BUTTON */}
-        <Link to="/signup">
-          <button
-            style={{
-              padding: "10px 20px",
-              borderRadius: "20px",
-              border: "none",
-              cursor: "pointer",
-              backgroundColor: "red",
-              color: "black",
-              fontWeight: "bold",
-            }}
-          >
-            Sign Up
-          </button>
-        </Link>
+       
       </div>
 
-      {/* 🔥 DARK OVERLAY */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          backgroundColor: "rgba(0,0,0,0.5)",
-        }}
-      ></div>
+     
 
       {/* 🍕 MAIN TEXT */}
       <div
@@ -100,7 +78,7 @@ export default function Home() {
         }}
       >
         <h1 style={{ fontSize: "55px", fontWeight: "bold" }}>
-          🍕 Welcome to Pizza Palace
+           Welcome to Pizza Palace
         </h1>
 
         <p style={{ fontSize: "20px", marginTop: "10px" }}>

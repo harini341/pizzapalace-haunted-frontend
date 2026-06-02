@@ -2,47 +2,53 @@ import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
 
 export default function Menu() {
-  const { addToCart } = useCart();
+  const { addToCart, cart} = useCart();
 
   const pizzas = [
-    { name: "Margherita", price: 199, rating: 4.5, img: "/pp1.png", type: "pizza" },
-    { name: "Pepperoni", price: 299, rating: 4.7, img: "/pp2.png", type: "pizza" },
-    { name: "Cheese Burst", price: 249, rating: 4.6, img: "/pp3.png", type: "pizza" },
-    { name: "Veg Supreme", price: 279, rating: 4.4, img: "/pp4.png", type: "pizza" },
-    { name: "Farmhouse", price: 259, rating: 4.3, img: "/pp5.png", type: "pizza" },
-    { name: "BBQ Chicken", price: 349, rating: 4.8, img: "/pp6.png", type: "pizza" },
-    { name: "Mexican Spicy", price: 319, rating: 4.5, img: "/pp7.png", type: "pizza" },
-    { name: "Double Cheese", price: 299, rating: 4.6, img: "/pp8.png", type: "pizza" },
-    { name: "Paneer Tikka", price: 279, rating: 4.4, img: "/pp9.png", type: "pizza" },
-    { name: "Italian Classic", price: 339, rating: 4.7, img: "/pp10.png", type: "pizza" },
+    { name: "Blood Moon",price: 199,  img: "/pp1.png", type: "pizza" },
+    { name: "Ghosty Margeratta", price: 299, rating: 4.7, img: "/pp2.png", type: "pizza" },
+    { name: "Skeleton Burst", price: 249, rating: 4.6, img: "/pp3.png", type: "pizza" },
+    { name: " Witch's Supreme", price: 279, rating: 4.4, img: "/pp4.png", type: "pizza" },
+    { name: "Vampire Delight", price: 259, rating: 4.3, img: "/pp5.png", type: "pizza" },
+    { name: "Zombie Feast", price: 349, rating: 4.8, img: "/pp6.png", type: "pizza" },
+    { name: "Mexican Hawai", price: 319, rating: 4.5, img: "/pp7.png", type: "pizza" },
+    { name: " Graveyard Cheese", price: 299, rating: 4.6, img: "/pp8.png", type: "pizza" },
+    { name: "Ghost with cheese", price: 279, rating: 4.4, img: "/pp9.png", type: "pizza" },
+    { name: "Italian Devil", price: 339, rating: 4.7, img: "/pp10.png", type: "pizza" },
   ];
 
   const cocktails = [
-    { name: "Mojito", price: 149, rating: 4.6, img: "/cocktail1.png", type: "cocktail" },
-    { name: "Blue Lagoon", price: 179, rating: 4.5, img: "/cocktail2.png", type: "cocktail" },
-    { name: "Sunset Punch", price: 199, rating: 4.7, img: "/cocktail3.png", type: "cocktail" },
-    { name: "Virgin Mary", price: 159, rating: 4.3, img: "/cocktail4.png", type: "cocktail" },
-    { name: "Fruit Blast", price: 149, rating: 4.4, img: "/cocktail5.png", type: "cocktail" },
+    { name: "Blood moon Mojito", price: 149, rating: 4.6, img: "/cocktail1.png", type: "cocktail" },
+    { name: "Vampire's Kiss", price: 179, rating: 4.5, img: "/cocktail2.png", type: "cocktail" },
+    { name: "Witch's Punch", price: 199, rating: 4.7, img: "/cocktail3.png", type: "cocktail" },
+    { name: "Cursed Mary", price: 159, rating: 4.3, img: "/cocktail4.png", type: "cocktail" },
+    { name: "Devil's Blast", price: 149, rating: 4.4, img: "/cocktail5.png", type: "cocktail" },
   ];
 
   return (
     <div style={page}>
       {/* 🛒 TOP BAR */}
       <div style={topBar}>
-        <h2 style={{ color: "white" }}>🍕 Menu</h2>
+  <h2 style={{ color: "white" }}>🍕 Menu</h2>
 
-        <Link to="/cart">
-          <button style={cartBtn}>🛒 Cart</button>
-        </Link>
-      </div>
+  <div style={{ display: "flex", gap: "10px" }}>
+    <Link to="/myorders">
+      <button style={orderBtn}>📦 My Orders</button>
+    </Link>
+
+    <Link to="/cart">
+      <button style={cartBtn}>🛒 Cart({cart.length})</button>
+    </Link>
+  </div>
+</div>
 
       {/* TITLE */}
-      <h1 style={{ color: "white", textAlign: "center", padding: "10px" }}>
-        🍕 Pizza & 🍹 Cocktails Menu
+      <h1 style={{ color: "darkred", textAlign: "center", padding: "10px" }}>
+        💀Pizza & 🍻Cocktails Menu
       </h1>
 
       {/* PIZZAS */}
-      <h2 style={title}>🍕 Pizzas</h2>
+      <h2 style={title}>💀 Pizzas</h2>
       <div style={grid}>
         {pizzas.map((item, index) => (
           <div key={index} style={itemBox}>
@@ -65,7 +71,8 @@ export default function Menu() {
       </div>
 
       {/* COCKTAILS */}
-      <h2 style={title}>🍹 Cocktails</h2>
+      <h2 style={title}>
+        🍻Cocktails</h2>
       <div style={grid}>
         {cocktails.map((item, index) => (
           <div key={index} style={itemBox}>
@@ -93,7 +100,7 @@ export default function Menu() {
 /* 🎨 STYLES */
 
 const page = {
-  background: "#111",
+  background: "#3e0d0d",
   minHeight: "100vh",
   paddingBottom: "50px",
 };
@@ -122,7 +129,7 @@ const title = {
 
 const grid = {
   display: "grid",
-  gridTemplateColumns: "repeat(5, 1fr)",
+  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
   gap: "15px",
   padding: "20px",
 };
@@ -135,8 +142,9 @@ const itemBox = {
 
 const imgStyle = {
   width: "100%",
-  height: "150px",
+  height: "220px",
   objectFit: "cover",
+  display: "block",
 };
 
 const overlay = {
@@ -157,5 +165,14 @@ const btn = {
   border: "none",
   cursor: "pointer",
   borderRadius: "5px",
+  fontWeight: "bold",
+};
+const orderBtn = {
+  background: "red",
+  color: "black",
+  padding: "10px 20px",
+  border: "none",
+  borderRadius: "20px",
+  cursor: "pointer",
   fontWeight: "bold",
 };

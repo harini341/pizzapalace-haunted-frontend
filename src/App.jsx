@@ -6,6 +6,7 @@ import AdminDashboard from "./components/AdminDashboard";
 import Home from "./components/Home";
 import Cart from "./components/Cart";
 import Checkout from "./components/Checkout";
+import MyOrders from "./components/MyOrders";
 export default function App() {
   return (
     <Routes>
@@ -15,7 +16,8 @@ export default function App() {
       <Route path="/menu" element={<Menu />} />
       <Route path="/cart" element={<Cart />} />
       <Route path="/checkout" element={<Checkout />} />
-      <Route path="/admin-dashboard" element={<AdminDashboard />} />
+      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/myorders" element={<MyOrders />} />
     </Routes>
   );
 }
